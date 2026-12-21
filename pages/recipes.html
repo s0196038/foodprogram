@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепты и планы — FOOD PROGRAM</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/recipes.css">
+    <link rel="icon" type="image/png" href="../images/logoImg.png">
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <img src="../images/logoText.svg" alt="FOOD PROGRAM">
+        </a>
+
+        <nav class="navigation">
+            <a href="../index.html">Главная</a>
+            <a href="recipes.html" class="nav-active">Рецепты</a>
+            <a href="calculator.html">Калькулятор</a>
+            <a href="feedback.html">Вопрос тренеру</a>
+        </nav>
+
+        <div class="header-buttons" id="headerAuth">
+            <a href="registration.html" class="header-register">Зарегистрироваться</a>
+            <a href="login.html" class="header-login">Войти</a>
+        </div>
+
+        <div class="header-user" id="headerUser" style="display:none;">
+            <span class="header-user-name" id="headerUserName"></span>
+            <button type="button" class="header-logout" id="logoutBtn">Выйти</button>
+        </div>
+    </header>
+
+    <main class="recipes-page">
+
+        <!-- ===== HERO ===== -->
+        <section class="recipes-hero">
+            <div class="recipes-hero-inner">
+                <div class="recipes-hero-text">
+                    <p class="page-label">ПИТАНИЕ БЕЗ СТРЕССА</p>
+                    <h1>ПЛАНЫ ПИТАНИЯ<br><span>&amp; РЕЦЕПТЫ</span></h1>
+                    <p class="recipes-hero-desc">
+                        Выбирайте готовые планы, сохраняйте понравившиеся рецепты
+                        или добавляйте свои. После модерации ваш рецепт станет доступен
+                        всем пользователям.
+                    </p>
+                </div>
+                <div class="recipes-hero-note">
+                    <p class="recipes-hero-note-title">КАК ЭТО РАБОТАЕТ</p>
+                    <ul class="recipes-hero-list">
+                        <li><span class="list-dot"></span>Выберите план или рецепт</li>
+                        <li><span class="list-dot"></span>Посмотрите состав и КБЖУ</li>
+                        <li><span class="list-dot"></span>Добавьте свой рецепт на модерацию</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ПЛАНЫ ПИТАНИЯ ===== -->
+        <section class="plans-section" id="plans">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div>
+                        <p class="page-label">ГОТОВЫЕ ПОДБОРКИ</p>
+                        <h2>ПЛАНЫ ПИТАНИЯ</h2>
+                    </div>
+                    <p class="section-head-text">Готовые рационы на день — можно ориентироваться на цель и калорийность.</p>
+                </div>
+
+                <div class="plans-grid">
+
+                    <article class="plan-card" data-type="plan" data-name="120 г белка в день" data-calories="1850" data-protein="120" data-fat="60" data-carbs="200" data-desc="План для тех, кто хочет держать высокий уровень белка в рационе. Подходит для поддержания формы и восстановления после тренировок." data-meals="Завтрак: сырники из творога|recipe.html?id=syrniki;Обед: боул с лососем|recipe.html?id=bowl;Ужин: омлет с курицей|recipe.html?id=omelet">
+                        <div class="plan-card-top">
+                            <p class="plan-tag">ПЛАН</p>
+                            <p class="plan-kcal">1850 ккал</p>
+                        </div>
+                        <h3 class="plan-title">«120 Г БЕЛКА В ДЕНЬ»</h3>
+                        <p class="plan-desc">Рацион с упором на белок для сытости и поддержания мышц.</p>
+                        <div class="plan-macros">
+                            <span>Б: 120 г</span>
+                            <span>Ж: 60 г</span>
+                            <span>У: 200 г</span>
+                        </div>
+                        <div class="plan-meals">
+                            <p class="plan-meals-title">Блюда в плане</p>
+                            <ul class="plan-meals-list">
+                                <li><a class="plan-meal-link" href="recipe.html?id=syrniki">Завтрак: сырники из творога</a></li>
+                                <li><a class="plan-meal-link" href="recipe.html?id=bowl">Обед: боул с лососем</a></li>
+                                <li><a class="plan-meal-link" href="recipe.html?id=omelet">Ужин: омлет с курицей</a></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="card-open-btn" data-open-card>Подробнее о плане</button>
+                    </article>
+
+                    <article class="plan-card" data-type="plan" data-name="Никаких ограничений" data-calories="2100" data-protein="90" data-fat="75" data-carbs="260" data-desc="Сбалансированный план без жёстких ограничений. Помогает питаться разнообразно и спокойно держать привычный ритм." data-meals="Завтрак: омлет с курицей|recipe.html?id=omelet;Обед: паста с креветками|recipe.html?id=pasta;Десерт: нежная шарлотка|recipe.html?id=charlotte">
+                        <div class="plan-card-top">
+                            <p class="plan-tag">ПЛАН</p>
+                            <p class="plan-kcal">2100 ккал</p>
+                        </div>
+                        <h3 class="plan-title">«НИКАКИХ ОГРАНИЧЕНИЙ»</h3>
+                        <p class="plan-desc">Сбалансированный рацион без строгих запретов и сложных правил.</p>
+                        <div class="plan-macros">
+                            <span>Б: 90 г</span>
+                            <span>Ж: 75 г</span>
+                            <span>У: 260 г</span>
+                        </div>
+                        <div class="plan-meals">
+                            <p class="plan-meals-title">Блюда в плане</p>
+                            <ul class="plan-meals-list">
+                                <li><a class="plan-meal-link" href="recipe.html?id=omelet">Завтрак: омлет с курицей</a></li>
+                                <li><a class="plan-meal-link" href="recipe.html?id=pasta">Обед: паста с креветками</a></li>
+                                <li><a class="plan-meal-link" href="recipe.html?id=charlotte">Десерт: нежная шарлотка</a></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="card-open-btn" data-open-card>Подробнее о плане</button>
+                    </article>
+
+                    <article class="plan-card" data-type="plan" data-name="Здоровый веган" data-calories="1700" data-protein="75" data-fat="55" data-carbs="230" data-desc="Растительный рацион с разнообразными источниками белка. Подходит тем, кто хочет питаться без продуктов животного происхождения." data-meals="Обед: боул с овощами (адаптация)|recipe.html?id=bowl;Десерт: нежная шарлотка|recipe.html?id=charlotte;Все рецепты|recipes.html#recipes">
+                        <div class="plan-card-top">
+                            <p class="plan-tag">ПЛАН</p>
+                            <p class="plan-kcal">1700 ккал</p>
+                        </div>
+                        <h3 class="plan-title">«ЗДОРОВЫЙ ВЕГАН»</h3>
+                        <p class="plan-desc">Растительный план с полноценным белком и разнообразием вкусов.</p>
+                        <div class="plan-macros">
+                            <span>Б: 75 г</span>
+                            <span>Ж: 55 г</span>
+                            <span>У: 230 г</span>
+                        </div>
+                        <div class="plan-meals">
+                            <p class="plan-meals-title">Блюда в плане</p>
+                            <ul class="plan-meals-list">
+                                <li><a class="plan-meal-link" href="recipe.html?id=bowl">Обед: боул с овощами и лососем (адаптация)</a></li>
+                                <li><a class="plan-meal-link" href="recipe.html?id=charlotte">Десерт: нежная шарлотка</a></li>
+                                <li><a class="plan-meal-link" href="recipes.html#recipes">Смотреть все рецепты</a></li>
+                            </ul>
+                        </div>
+                        <button type="button" class="card-open-btn" data-open-card>Подробнее о плане</button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ГОТОВЫЕ РЕЦЕПТЫ ===== -->
+        <section class="catalog-section" id="recipes">
+            <div class="section-inner">
+                <div class="section-head section-head--row">
+                    <div>
+                        <p class="page-label">КОЛЛЕКЦИЯ</p>
+                        <h2>ГОТОВЫЕ РЕЦЕПТЫ</h2>
+                    </div>
+                    <div class="recipes-filter">
+                        <label class="filter-label" for="recipeSearch">Поиск</label>
+                        <input class="filter-input" type="text" id="recipeSearch" placeholder="Найти рецепт...">
+                    </div>
+                </div>
+
+                <div class="recipes-grid" id="recipesGrid">
+
+                    <article class="recipe-item" data-type="recipe" data-name="Омлет с курицей" data-calories="420" data-protein="38" data-fat="24" data-carbs="8" data-author="FOOD PROGRAM" data-ingredients="Яйца — 2 шт;Куриное филе — 120 г;Молоко — 30 мл;Соль, перец — по вкусу;Масло для жарки — 5 г" data-desc="Сытный белковый завтрак, который готовится быстро. Курица делает омлет плотным и питательным." data-image="recipe-omelet.jpg" data-recipe-id="omelet">
+                        <a class="recipe-photo-link" href="recipe.html?id=omelet">
+                            <div class="recipe-photo">
+                                <div class="recipe-photo-placeholder">
+                                    <span class="recipe-photo-icon">🍳</span>
+                                    <span class="recipe-photo-note">Фото: images/recipe-omelet.jpg</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="recipe-body">
+                            <p class="recipe-kcal">420 ккал</p>
+                            <h3 class="recipe-name"><a class="recipe-name-link" href="recipe.html?id=omelet">«ОМЛЕТ С КУРИЦЕЙ»</a></h3>
+                            <p class="recipe-macros-line">Б 38 г · Ж 24 г · У 8 г</p>
+                            <button type="button" class="card-open-btn" data-open-card>Смотреть рецепт</button>
+                        </div>
+                    </article>
+
+                    <article class="recipe-item" data-type="recipe" data-name="Паста с креветками" data-calories="560" data-protein="32" data-fat="18" data-carbs="62" data-author="FOOD PROGRAM" data-ingredients="Паста — 80 г (сухая);Креветки — 150 г;Сливки 10% — 60 мл;Чеснок — 1 зубчик;Пармезан — 15 г" data-desc="Лёгкая паста с креветками в сливочном соусе. Хороший вариант для обеда или ужина." data-image="recipe-pasta.jpg" data-recipe-id="pasta">
+                        <a class="recipe-photo-link" href="recipe.html?id=pasta">
+                            <div class="recipe-photo">
+                                <div class="recipe-photo-placeholder">
+                                    <span class="recipe-photo-icon">🍝</span>
+                                    <span class="recipe-photo-note">Фото: images/recipe-pasta.jpg</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="recipe-body">
+                            <p class="recipe-kcal">560 ккал</p>
+                            <h3 class="recipe-name"><a class="recipe-name-link" href="recipe.html?id=pasta">«ПАСТА С КРЕВЕТКАМИ»</a></h3>
+                            <p class="recipe-macros-line">Б 32 г · Ж 18 г · У 62 г</p>
+                            <button type="button" class="card-open-btn" data-open-card>Смотреть рецепт</button>
+                        </div>
+                    </article>
+
+                    <article class="recipe-item" data-type="recipe" data-name="Нежная шарлотка" data-calories="310" data-protein="7" data-fat="9" data-carbs="52" data-author="FOOD PROGRAM" data-ingredients="Яблоки — 3 шт;Яйца — 3 шт;Мука — 120 г;Сахар — 80 г;Разрыхлитель — 1 ч.л." data-desc="Классическая домашняя шарлотка с мягкой текстурой и яблочным вкусом." data-image="recipe-charlotte.jpg" data-recipe-id="charlotte">
+                        <a class="recipe-photo-link" href="recipe.html?id=charlotte">
+                            <div class="recipe-photo">
+                                <div class="recipe-photo-placeholder">
+                                    <span class="recipe-photo-icon">🥧</span>
+                                    <span class="recipe-photo-note">Фото: images/recipe-charlotte.jpg</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="recipe-body">
+                            <p class="recipe-kcal">310 ккал</p>
+                            <h3 class="recipe-name"><a class="recipe-name-link" href="recipe.html?id=charlotte">«НЕЖНАЯ ШАРЛОТКА»</a></h3>
+                            <p class="recipe-macros-line">Б 7 г · Ж 9 г · У 52 г</p>
+                            <button type="button" class="card-open-btn" data-open-card>Смотреть рецепт</button>
+                        </div>
+                    </article>
+
+                    <article class="recipe-item" data-type="recipe" data-name="Боул с лососем" data-calories="490" data-protein="34" data-fat="22" data-carbs="38" data-author="FOOD PROGRAM" data-ingredients="Лосось — 120 г;Рис — 70 г (сухой);Авокадо — 50 г;Огурец — 60 г;Соевый соус — 15 мл" data-desc="Сбалансированный боул с лососем, рисом и свежими овощами. Подходит для плотного обеда." data-image="recipe-bowl.jpg" data-recipe-id="bowl">
+                        <a class="recipe-photo-link" href="recipe.html?id=bowl">
+                            <div class="recipe-photo">
+                                <div class="recipe-photo-placeholder">
+                                    <span class="recipe-photo-icon">🥗</span>
+                                    <span class="recipe-photo-note">Фото: images/recipe-bowl.jpg</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="recipe-body">
+                            <p class="recipe-kcal">490 ккал</p>
+                            <h3 class="recipe-name"><a class="recipe-name-link" href="recipe.html?id=bowl">«БОУЛ С ЛОСОСЕМ»</a></h3>
+                            <p class="recipe-macros-line">Б 34 г · Ж 22 г · У 38 г</p>
+                            <button type="button" class="card-open-btn" data-open-card>Смотреть рецепт</button>
+                        </div>
+                    </article>
+
+                    <article class="recipe-item" data-type="recipe" data-name="Сырники из творога" data-calories="340" data-protein="28" data-fat="12" data-carbs="30" data-author="FOOD PROGRAM" data-ingredients="Творог 5% — 200 г;Яйцо — 1 шт;Рисовая мука — 30 г;Подсластитель — по вкусу;Ягоды — для подачи" data-desc="Мягкие сырники с хорошим количеством белка. Отличный вариант для завтрака." data-image="recipe-syrniki.jpg" data-recipe-id="syrniki">
+                        <a class="recipe-photo-link" href="recipe.html?id=syrniki">
+                            <div class="recipe-photo">
+                                <div class="recipe-photo-placeholder">
+                                    <span class="recipe-photo-icon">🥞</span>
+                                    <span class="recipe-photo-note">Фото: images/recipe-syrniki.jpg</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="recipe-body">
+                            <p class="recipe-kcal">340 ккал</p>
+                            <h3 class="recipe-name"><a class="recipe-name-link" href="recipe.html?id=syrniki">«СЫРНИКИ ИЗ ТВОРОГА»</a></h3>
+                            <p class="recipe-macros-line">Б 28 г · Ж 12 г · У 30 г</p>
+                            <button type="button" class="card-open-btn" data-open-card>Смотреть рецепт</button>
+                        </div>
+                    </article>
+
+                    <article class="recipe-item recipe-item--add">
+                        <div class="recipe-add-card">
+                            <p class="recipe-add-title">СВОЙ<br>РЕЦЕПТ</p>
+                            <p class="recipe-add-text">Добавьте свой рецепт — после модерации он появится в общей ленте.</p>
+                            <a href="#add-recipe" class="recipe-add-link">Добавить рецепт</a>
+                        </div>
+                    </article>
+
+                </div>
+                <p class="recipes-empty" id="recipesEmpty">По вашему запросу ничего не найдено.</p>
+            </div>
+        </section>
+
+        <!-- ===== МОИ РЕЦЕПТЫ ===== -->
+        <section class="my-recipes-section" id="my-recipes">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div>
+                        <p class="page-label">ЛИЧНЫЙ РАЗДЕЛ</p>
+                        <h2>МОИ РЕЦЕПТЫ</h2>
+                    </div>
+                    <p class="section-head-text">Здесь отображаются рецепты, которые вы добавили. Рецепты со статусом «на модерации» видны только вам.</p>
+                </div>
+
+                <div class="my-recipes-list" id="myRecipesList">
+                    <div class="my-recipes-empty" id="myRecipesEmpty">
+                        <p class="my-recipes-empty-title">У вас пока нет своих рецептов</p>
+                        <p class="my-recipes-empty-text">После входа в аккаунт вы сможете добавить рецепт через форму ниже.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ДОБАВИТЬ РЕЦЕПТ ===== -->
+        <section class="add-recipe-section" id="add-recipe">
+            <div class="section-inner add-recipe-inner">
+                <div class="add-recipe-info">
+                    <p class="page-label">ДОБАВЛЕНИЕ РЕЦЕПТА</p>
+                    <h2>ПОДЕЛИТЕСЬ<br><span>СВОИМ РЕЦЕПТОМ</span></h2>
+                    <p class="add-recipe-text">
+                        Заполните форму, и рецепт отправится на модерацию. После проверки
+                        модератором он станет доступен всем пользователям.
+                    </p>
+                    <div class="add-recipe-rules">
+                        <p class="add-recipe-rules-title">Перед отправкой</p>
+                        <ul>
+                            <li>Укажите название и описание приготовления.</li>
+                            <li>Заполните калории и КБЖУ.</li>
+                            <li>Добавьте фото рецепта (по желанию).</li>
+                        </ul>
+                    </div>
+                    <p class="add-recipe-auth-note" id="addRecipeAuthNote">Добавление рецептов доступно только авторизованным пользователям.</p>
+                </div>
+
+                <div class="add-recipe-form-wrap">
+                    <form class="add-recipe-form" id="addRecipeForm" novalidate>
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="recipeName">Название рецепта</label>
+                            <input class="calc-input" type="text" id="recipeName" placeholder="Например, Салат с тунцом" required>
+                        </div>
+
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="recipeDesc">Описание приготовления</label>
+                            <textarea class="calc-input calc-textarea" id="recipeDesc" placeholder="Опишите ингредиенты и шаги приготовления" required></textarea>
+                        </div>
+
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="recipeIngredients">Ингредиенты (каждый с новой строки)</label>
+                            <textarea class="calc-input calc-textarea" id="recipeIngredients" placeholder="Например: Тунец — 150 г&#10;Огурец — 1 шт&#10;Йогурт — 2 ст. л." required></textarea>
+                        </div>
+
+                        <div class="calc-row">
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="recipeCalories">Калории (ккал)</label>
+                                <input class="calc-input" type="number" id="recipeCalories" placeholder="0" min="1" required>
+                            </div>
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="recipeProtein">Белки (г)</label>
+                                <input class="calc-input" type="number" id="recipeProtein" placeholder="0" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="calc-row">
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="recipeFat">Жиры (г)</label>
+                                <input class="calc-input" type="number" id="recipeFat" placeholder="0" min="0" required>
+                            </div>
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="recipeCarbs">Углеводы (г)</label>
+                                <input class="calc-input" type="number" id="recipeCarbs" placeholder="0" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="recipePhoto">Фото рецепта</label>
+                            <input class="calc-input calc-input-file" type="file" id="recipePhoto" accept="image/*">
+                        </div>
+
+                        <p class="form-message" id="addRecipeMessage" aria-live="polite"></p>
+
+                        <button type="submit" class="calc-submit">ОТПРАВИТЬ НА МОДЕРАЦИЮ</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== МОДАЛКА ДЕТАЛЕЙ ===== -->
+    <div class="modal" id="detailModal" aria-hidden="true">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+            <p class="modal-type" id="modalType"></p>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-desc" id="modalDesc"></p>
+
+            <div class="modal-macros">
+                <div class="modal-macro">
+                    <span class="modal-macro-label">Калории</span>
+                    <span class="modal-macro-value" id="modalCalories">—</span>
+                </div>
+                <div class="modal-macro">
+                    <span class="modal-macro-label">Белки</span>
+                    <span class="modal-macro-value" id="modalProtein">—</span>
+                </div>
+                <div class="modal-macro">
+                    <span class="modal-macro-label">Жиры</span>
+                    <span class="modal-macro-value" id="modalFat">—</span>
+                </div>
+                <div class="modal-macro">
+                    <span class="modal-macro-label">Углеводы</span>
+                    <span class="modal-macro-value" id="modalCarbs">—</span>
+                </div>
+            </div>
+
+            <div class="modal-block" id="modalIngredientsWrap">
+                <h3 class="modal-block-title">Ингредиенты</h3>
+                <ul class="modal-list" id="modalIngredients"></ul>
+            </div>
+
+            <div class="modal-block" id="modalMealsWrap">
+                <h3 class="modal-block-title">Приёмы пищи</h3>
+                <ul class="modal-list" id="modalMeals"></ul>
+            </div>
+
+            <p class="modal-author" id="modalAuthor"></p>
+            <a class="modal-page-link" id="modalPageLink" href="#" style="display:none;">Открыть страницу рецепта</a>
+        </div>
+    </div>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+        <a href="../index.html" class="logo">
+            <img src="../images/logoText.svg" alt="FOOD PROGRAM">
+        </a>
+        <a href="mailto:foodprogram@yandex.ru">foodprogram@yandex.ru</a>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/recipes.js"></script>
+
+</body>
+</html>
