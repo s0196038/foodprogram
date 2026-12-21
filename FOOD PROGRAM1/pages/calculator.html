@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор КБЖУ — FOOD PROGRAM</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/calculation.css">
+    <link rel="icon" type="image/png" href="../images/logoImg.png">
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <img src="../images/logoText.svg" alt="FOOD PROGRAM">
+        </a>
+
+        <nav class="navigation">
+            <a href="../index.html">Главная</a>
+            <a href="recipes.html">Рецепты</a>
+            <a href="calculator.html" class="nav-active">Калькулятор</a>
+            <a href="feedback.html">Вопрос тренеру</a>
+        </nav>
+
+        <div class="header-buttons" id="headerAuth">
+            <a href="registration.html" class="header-register">Зарегистрироваться</a>
+            <a href="login.html" class="header-login">Войти</a>
+        </div>
+
+        <div class="header-user" id="headerUser" style="display:none;">
+            <span class="header-user-name" id="headerUserName"></span>
+            <button type="button" class="header-logout" id="logoutBtn">Выйти</button>
+        </div>
+    </header>
+
+    <main class="calc-page">
+
+        <!-- ===== ВВОД ДАННЫХ ===== -->
+        <section class="calc-hero">
+            <div class="calc-hero-inner">
+
+                <div class="calc-hero-left">
+                    <p class="calc-label">ПЕРСОНАЛЬНЫЙ РАСЧЁТ</p>
+                    <h1>РАСЧЁТ КАЛОРИЙ<br><span>&amp; КБЖУ</span></h1>
+                    <p class="calc-hero-text">
+                        Введите свои данные — калькулятор рассчитает суточную норму
+                        калорий и баланс белков, жиров и углеводов под вашу цель.
+                    </p>
+                    <div class="calc-badge">
+                        ТОЧНЫЙ<br>РАСЧЁТ ЗА<br><span>0.3 СЕКУНДЫ</span>
+                    </div>
+                </div>
+
+                <div class="calc-hero-right">
+                    <form class="calc-form" id="calcForm" novalidate>
+
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="gender">Пол</label>
+                            <select class="calc-input" id="gender" name="gender" required>
+                                <option value="" disabled selected>Выберите пол</option>
+                                <option value="female">Женский</option>
+                                <option value="male">Мужской</option>
+                            </select>
+                        </div>
+
+                        <div class="calc-row">
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="age">Возраст (лет)</label>
+                                <input class="calc-input" type="number" id="age" name="age"
+                                    placeholder="Например, 25" min="10" max="100" required>
+                            </div>
+
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="height">Рост (см)</label>
+                                <input class="calc-input" type="number" id="height" name="height"
+                                    placeholder="Например, 170" min="50" max="250" required>
+                            </div>
+                        </div>
+
+                        <div class="calc-field">
+                            <div class="calc-weight-head">
+                                <label class="calc-field-label" for="weight">Вес (кг)</label>
+                                <span class="calc-weight-value"><span id="weightValue">60</span> кг</span>
+                            </div>
+                            <input class="calc-range" type="range" id="weight" name="weight"
+                                min="10" max="300" value="60">
+                            <div class="calc-range-scale">
+                                <span>10</span><span>300</span>
+                            </div>
+                        </div>
+
+                        <div class="calc-row">
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="activity">Тип нагрузки</label>
+                                <select class="calc-input" id="activity" required>
+                                    <option value="" disabled selected>Выберите нагрузку</option>
+                                    <option value="sedentary">Постельный режим</option>
+                                    <option value="walking">Ходьба, групповые, циклические</option>
+                                    <option value="strength">Силовой тренинг</option>
+                                </select>
+                            </div>
+
+                            <div class="calc-field">
+                                <label class="calc-field-label" for="walkHours">Ходьба в день (часов)</label>
+                                <input class="calc-input" type="number" id="walkHours"
+                                    placeholder="Например, 1" min="0" max="24" step="0.5" value="0">
+                            </div>
+                        </div>
+
+                        <div class="calc-field">
+                            <label class="calc-field-label" for="detWeekly">Доп. энерготраты за неделю (ккал)</label>
+                            <input class="calc-input" type="number" id="detWeekly"
+                                placeholder="Например, 1500" min="0" max="50000" step="50" value="0">
+                            <span class="calc-field-hint">Сумма тренировок и хобби за неделю делится на 7 дней.</span>
+                        </div>
+
+                        <div class="calc-field">
+                            <p class="calc-field-label">Ваша цель</p>
+                            <div class="calc-goals" id="goalGroup">
+                                <button type="button" class="calc-goal" data-goal="lose">Хочу снизить вес</button>
+                                <button type="button" class="calc-goal active" data-goal="maintain">Хочу поддерживать вес</button>
+                                <button type="button" class="calc-goal" data-goal="gain">Хочу набрать вес</button>
+                            </div>
+                        </div>
+
+                        <p class="calc-error" id="calcError" role="alert" aria-live="polite"></p>
+
+                        <button type="submit" class="calc-submit">РАССЧИТАТЬ</button>
+                        <p class="calc-save-note" id="saveNote" aria-live="polite"></p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== РЕЗУЛЬТАТ ===== -->
+        <section class="calc-result" id="resultSection">
+            <div class="calc-result-inner">
+                <div class="calc-result-header">
+                    <h2>ВАШ РЕЗУЛЬТАТ</h2>
+                    <p class="calc-result-sub">Норма рассчитана на основе введённых данных и выбранной цели.</p>
+                </div>
+
+                <div class="calc-result-grid">
+                    <div class="calc-result-card calc-result-card--main">
+                        <p class="calc-result-name">Калории</p>
+                        <p class="calc-result-value" id="resCalories">—</p>
+                        <p class="calc-result-unit">ккал / день</p>
+                    </div>
+
+                    <div class="calc-result-card">
+                        <p class="calc-result-name">Белки</p>
+                        <p class="calc-result-value" id="resProtein">—</p>
+                        <p class="calc-result-unit">г / день</p>
+                    </div>
+
+                    <div class="calc-result-card">
+                        <p class="calc-result-name">Жиры</p>
+                        <p class="calc-result-value" id="resFat">—</p>
+                        <p class="calc-result-unit">г / день</p>
+                    </div>
+
+                    <div class="calc-result-card">
+                        <p class="calc-result-name">Углеводы</p>
+                        <p class="calc-result-value" id="resCarbs">—</p>
+                        <p class="calc-result-unit">г / день</p>
+                    </div>
+                </div>
+
+                <div class="calc-details-card">
+                    <div class="calc-details-header">
+                        <h3>Как посчитана норма</h3>
+                        <p>Основной обмен + СДДП + ходьба + дополнительные энерготраты.</p>
+                    </div>
+                    <div class="calc-details-grid">
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">Основной обмен (ОО)</span>
+                            <strong class="calc-detail-value" id="resBmr">—</strong>
+                            <span class="calc-detail-unit">ккал</span>
+                        </div>
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">СДДП (10% от ОО)</span>
+                            <strong class="calc-detail-value" id="resSddp">—</strong>
+                            <span class="calc-detail-unit">ккал</span>
+                        </div>
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">Ходьба</span>
+                            <strong class="calc-detail-value" id="resWalking">—</strong>
+                            <span class="calc-detail-unit">ккал</span>
+                        </div>
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">ДЭТ в сутки</span>
+                            <strong class="calc-detail-value" id="resDetDaily">—</strong>
+                            <span class="calc-detail-unit">ккал</span>
+                        </div>
+                        <div class="calc-detail-item calc-detail-item--accent">
+                            <span class="calc-detail-label">СЭТ (суточные затраты)</span>
+                            <strong class="calc-detail-value" id="resSet">—</strong>
+                            <span class="calc-detail-unit">ккал</span>
+                        </div>
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">ИМТ</span>
+                            <strong class="calc-detail-value" id="resBmi">—</strong>
+                            <span class="calc-detail-unit">индекс</span>
+                        </div>
+                        <div class="calc-detail-item">
+                            <span class="calc-detail-label">Идеальная масса</span>
+                            <strong class="calc-detail-value" id="resIdeal">—</strong>
+                            <span class="calc-detail-unit">кг</span>
+                        </div>
+                    </div>
+                    <div class="calc-meal-split" id="mealTable"></div>
+                </div>
+
+                <p class="calc-result-hint" id="resultHint">
+                    Заполните форму и нажмите «Рассчитать», чтобы увидеть свою норму.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== ПРИЗЫВ ===== -->
+        <section class="calc-cta">
+            <div class="calc-cta-inner">
+                <div>
+                    <h2>СОХРАНИТЕ СВОЙ РАСЧЁТ</h2>
+                    <p>Зарегистрируйтесь, чтобы ваши данные и расчёты сохранялись автоматически и были доступны при следующем входе.</p>
+                </div>
+                <a href="recipes.html" class="calc-cta-btn">Перейти к рецептам</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+        <a href="../index.html" class="logo">
+            <img src="../images/logoText.svg" alt="FOOD PROGRAM">
+        </a>
+        <a href="mailto:foodprogram@yandex.ru">foodprogram@yandex.ru</a>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/calculator.js"></script>
+
+</body>
+</html>

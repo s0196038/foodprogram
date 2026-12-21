@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — FOOD PROGRAM</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="icon" type="image/png" href="../images/logoImg.png">
+</head>
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <img src="../images/logoText.svg" alt="FOOD PROGRAM">
+        </a>
+        <nav class="navigation">
+            <a href="../index.html">Главная</a>
+            <a href="recipes.html">Рецепты</a>
+            <a href="calculator.html">Калькулятор</a>
+            <a href="feedback.html">Вопрос тренеру</a>
+        </nav>
+        <div class="header-buttons" id="headerAuth">
+            <a href="registration.html" class="header-register">Зарегистрироваться</a>
+            <a href="login.html" class="header-login">Войти</a>
+        </div>
+        <div class="header-user" id="headerUser" style="display:none;">
+            <span class="header-user-name" id="headerUserName"></span>
+            <button type="button" class="header-logout" id="logoutBtn">Выйти</button>
+        </div>
+    </header>
+
+    <main class="account-page">
+        <section class="account-hero">
+            <div class="account-hero-inner">
+                <div class="account-hero-text">
+                    <p class="page-label">ВАШИ ДАННЫЕ ВСЕГДА ПОД РУКОЙ</p>
+                    <h1>ЛИЧНЫЙ<br><span>КАБИНЕТ</span></h1>
+                    <p>Следите за расчётами, управляйте избранным и проверяйте статус своих рецептов.</p>
+                    <div class="account-hero-actions">
+                        <a href="calculator.html" class="account-primary-link">Новый расчёт</a>
+                        <a href="recipes.html#add-recipe" class="account-secondary-link">Добавить рецепт</a>
+                    </div>
+                </div>
+                <div class="account-user-card">
+                    <div class="account-avatar" id="profileAvatar">FP</div>
+                    <p class="account-user-label">ВЫ ВОШЛИ КАК</p>
+                    <h2 id="profileName">Пользователь</h2>
+                    <p class="account-user-email" id="profileEmail"></p>
+                    <p class="account-user-role" id="profileRole">Пользователь</p>
+                    <a href="moderator.html" class="account-moderator-link" id="profileModeratorLink" style="display:none;">Открыть панель модератора</a>
+                </div>
+            </div>
+        </section>
+
+        <nav class="account-tabs" aria-label="Разделы личного кабинета">
+            <a href="#statistics">Статистика</a>
+            <a href="#my-recipes">Мои рецепты</a>
+            <a href="#favorites">Избранное</a>
+            <a href="#notifications">Уведомления</a>
+        </nav>
+
+        <section class="account-section" id="statistics">
+            <div class="account-section-inner">
+                <div class="account-section-head">
+                    <div>
+                        <p class="page-label">КБЖУ И АНТРОПОМЕТРИЯ</p>
+                        <h2>МОЯ СТАТИСТИКА</h2>
+                    </div>
+                    <p>Последний расчёт и история явно сохранённых результатов. Данные восстанавливаются после каждого входа.</p>
+                </div>
+
+                <div class="account-empty" id="profileNoCalculations">
+                    <h3>Расчётов пока нет</h3>
+                    <p>Заполните калькулятор — результат и введённые параметры появятся здесь.</p>
+                    <a href="calculator.html">Перейти к калькулятору</a>
+                </div>
+
+                <div id="profileStatisticsContent" style="display:none;">
+                    <div class="profile-nutrition-grid">
+                        <article class="profile-nutrition-card profile-nutrition-card--main">
+                            <span>Калории</span><strong id="statCalories">—</strong><small>ккал / день</small>
+                        </article>
+                        <article class="profile-nutrition-card">
+                            <span>Белки</span><strong id="statProtein">—</strong><small>г / день</small>
+                        </article>
+                        <article class="profile-nutrition-card">
+                            <span>Жиры</span><strong id="statFat">—</strong><small>г / день</small>
+                        </article>
+                        <article class="profile-nutrition-card">
+                            <span>Углеводы</span><strong id="statCarbs">—</strong><small>г / день</small>
+                        </article>
+                    </div>
+
+                    <div class="profile-stats-layout">
+                        <article class="profile-panel">
+                            <div class="profile-panel-head">
+                                <h3>Введённые данные</h3>
+                                <span id="statSavedAt"></span>
+                            </div>
+                            <dl class="profile-parameters" id="profileParameters"></dl>
+                        </article>
+                        <article class="profile-panel profile-counts-panel">
+                            <h3>Активность на сайте</h3>
+                            <div class="profile-counts">
+                                <div><strong id="statCalculationsCount">0</strong><span>сохранённых расчётов</span></div>
+                                <div><strong id="statRecipesCount">0</strong><span>моих рецептов</span></div>
+                                <div><strong id="statFavoritesCount">0</strong><span>в избранном</span></div>
+                                <div><strong id="statQuestionsCount">0</strong><span>вопросов тренеру</span></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="profile-panel profile-history-panel">
+                        <div class="profile-panel-head">
+                            <div>
+                                <h3>История расчётов</h3>
+                                <p>Калорийность последних сохранённых результатов</p>
+                            </div>
+                        </div>
+                        <div class="profile-chart" id="profileChart"></div>
+                        <div class="profile-table-wrap">
+                            <table class="profile-table">
+                                <thead><tr><th>Дата</th><th>Вес</th><th>Цель</th><th>Калории</th><th>Б / Ж / У</th></tr></thead>
+                                <tbody id="profileHistory"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="account-section account-section--white" id="my-recipes">
+            <div class="account-section-inner">
+                <div class="account-section-head">
+                    <div>
+                        <p class="page-label">МОИ ПУБЛИКАЦИИ</p>
+                        <h2>МОИ РЕЦЕПТЫ</h2>
+                    </div>
+                    <a href="recipes.html#add-recipe" class="account-section-link">Добавить рецепт</a>
+                </div>
+                <div class="profile-cards-grid" id="profileMyRecipes"></div>
+            </div>
+        </section>
+
+        <section class="account-section" id="favorites">
+            <div class="account-section-inner">
+                <div class="account-section-head">
+                    <div>
+                        <p class="page-label">СОХРАНЁННОЕ</p>
+                        <h2>ИЗБРАННОЕ</h2>
+                    </div>
+                    <p>Нажмите на заполненное сердце, чтобы удалить элемент из этой подборки.</p>
+                </div>
+                <h3 class="profile-subtitle">Рецепты</h3>
+                <div class="profile-cards-grid" id="favoriteRecipes"></div>
+                <h3 class="profile-subtitle profile-subtitle--spaced">Планы питания</h3>
+                <div class="profile-cards-grid" id="favoritePlans"></div>
+            </div>
+        </section>
+
+        <section class="account-section account-section--dark" id="notifications">
+            <div class="account-section-inner">
+                <div class="account-section-head">
+                    <div>
+                        <p class="page-label">РЕЗУЛЬТАТЫ ПРОВЕРКИ</p>
+                        <h2>УВЕДОМЛЕНИЯ</h2>
+                    </div>
+                </div>
+                <div class="profile-notifications" id="profileNotifications"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="logo"><img src="../images/logoText.svg" alt="FOOD PROGRAM"></a>
+        <a href="mailto:foodprogram@yandex.ru">foodprogram@yandex.ru</a>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>
