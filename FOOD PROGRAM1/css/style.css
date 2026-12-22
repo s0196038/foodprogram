@@ -1,0 +1,689 @@
+/* Локальные файлы шрифта Unbounded (не требуют интернета и работают на всех устройствах) */
+@font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('../fonts/Unbounded-cyrillic-ext.woff2') format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('../fonts/Unbounded-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('../fonts/Unbounded-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('../fonts/Unbounded-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-green: #A6CE4A;
+    --color-light-green: #F1F7E3;
+    --color-dark: #505050;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+}
+body {
+    font-family: 'Unbounded', sans-serif;
+    background-color: var(--color-light-green);
+    color: var(--color-black);
+    font-weight: 400;
+}
+
+h1, h2, h3, h4 {
+    font-weight: extra-bold;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+}
+
+/* Активный пункт навигации (общий) */
+.navigation .nav-active {
+    background-color: #A6CE4A;
+    border-color: #A6CE4A;
+    color: #000000;
+}
+
+/* Пользователь в шапке (общий) */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-user-name {
+    font-size: 11px;
+    color: #505050;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-logout {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid #CCCCCC;
+    background: transparent;
+    font-size: 10px;
+    font-family: inherit;
+    color: #505050;
+    cursor: pointer;
+}
+
+.header-logout:hover {
+    background-color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .header-user-name {
+        display: none;
+    }
+}
+
+/* ===== Общие элементы форм (используются на внутренних страницах) ===== */
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calc-row {
+    display: flex;
+    gap: 16px;
+}
+
+.calc-row .calc-field {
+    flex: 1;
+}
+
+.calc-field-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #505050;
+}
+
+.calc-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid #D9D9D9;
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    color: #000000;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calc-input:focus {
+    border-color: #A6CE4A;
+    box-shadow: 0 0 0 3px rgba(166, 206, 74, 0.12);
+}
+
+.calc-input::placeholder {
+    color: #A0A0A0;
+    font-size: 12px;
+}
+
+select.calc-input {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23505050' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+.calc-textarea {
+    min-height: 120px;
+    padding: 14px 16px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.calc-input-file {
+    padding: 10px 12px;
+    min-height: auto;
+    font-size: 11px;
+    color: #505050;
+}
+
+.calc-submit {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 9px;
+    background-color: #A6CE4A;
+    color: #000000;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 4px;
+}
+
+.calc-submit:hover {
+    background-color: #91B83B;
+}
+
+.form-message {
+    display: none;
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.form-message.is-visible {
+    display: block;
+}
+
+.form-message--success {
+    background-color: #F1F7E3;
+    color: #4F6A12;
+    border: 1px solid #D7E6B5;
+}
+
+.form-message--error {
+    background-color: #FBEAEA;
+    color: #A04040;
+    border: 1px solid #F0D2D2;
+}
+
+.form-message--info {
+    background-color: #F1F7E3;
+    color: #505050;
+    border: 1px solid #D7E6B5;
+}
+
+@media (max-width: 600px) {
+    .calc-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* ===== Общие элементы аккаунта, избранного и уведомлений ===== */
+.header-user {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.header-profile-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #A6CE4A;
+    color: #000000;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.header-profile-link--moderator {
+    background: #505050;
+    color: #FFFFFF;
+}
+
+.header-profile-link:hover {
+    filter: brightness(0.96);
+}
+
+.fp-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3000;
+    width: min(420px, calc(100vw - 40px));
+    padding: 16px 18px;
+    border: 1px solid #D7E6B5;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+    color: #354214;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-line;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.fp-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.fp-toast--error {
+    border-color: #F0D2D2;
+    background: #FBEAEA;
+    color: #8B3434;
+}
+
+.fp-toast--success {
+    border-color: #C9D99A;
+    background: #F1F7E3;
+    color: #4F6A12;
+}
+
+.favorite-button {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #C9D99A;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #6E8F24;
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    line-height: 1;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.favorite-button:hover {
+    background: #F1F7E3;
+    transform: translateY(-1px);
+}
+
+.favorite-button.is-active {
+    border-color: #A6CE4A;
+    background: #A6CE4A;
+    color: #354214;
+}
+
+.plan-card-top .favorite-button {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    margin-left: auto;
+    font-size: 20px;
+}
+
+.plan-card-top .plan-kcal {
+    margin-left: auto;
+}
+
+.recipe-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.recipe-card-actions .card-open-btn {
+    margin-top: 0;
+}
+
+.recipe-photo-img,
+.recipe-card-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-card-img {
+    height: 130px;
+}
+
+.recipe-add-title {
+    white-space: pre-line;
+}
+
+.inline-auth-link,
+.my-recipe-open {
+    display: inline-flex;
+    margin-top: 16px;
+    color: #4F6A12;
+    font-size: 11px;
+    text-decoration: underline;
+    text-decoration-color: #A6CE4A;
+    text-underline-offset: 3px;
+}
+
+.moderation-note,
+.moderation-comment {
+    margin-bottom: 12px;
+    color: #8A6A00;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.moderation-comment {
+    margin-top: 12px;
+    color: #777777;
+}
+
+.favorite-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 0 18px;
+    padding: 10px 18px;
+    border: 1px solid #A6CE4A;
+    border-radius: 9px;
+    background: transparent;
+    color: #4F6A12;
+    font-size: 11px;
+}
+
+.favorite-detail-button:hover,
+.favorite-detail-button.is-active {
+    background: #A6CE4A;
+    color: #000000;
+}
+
+.recipe-moderator-edit {
+    display: block;
+    width: fit-content;
+    margin: -6px 0 18px;
+    color: #505050;
+    font-size: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.recipe-moderation-comment {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #FFF6D8;
+    color: #8A6A00;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.calc-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(166, 206, 74, 0.35);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .header-user {
+        gap: 7px;
+    }
+
+    .header-profile-link,
+    .header-logout {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .fp-toast {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+/* ===== Поиск и выбор рецептов для рациона ===== */
+.meal-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.meal-picker-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 14px;
+}
+
+.meal-picker-results {
+    border: 1px solid #E3EAD5;
+    border-radius: 12px;
+    background: #F9FBF4;
+    padding: 12px;
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meal-picker-results-title {
+    font-size: 10px;
+    color: #6B6B6B;
+    line-height: 1.5;
+}
+
+.meal-picker-results-empty {
+    font-size: 11px;
+    color: #6B6B6B;
+    line-height: 1.6;
+    padding: 6px 2px;
+}
+
+.meal-picker-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #EDF2E2;
+}
+
+.meal-picker-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.meal-picker-result-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: #000000;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.meal-picker-result-meta {
+    font-size: 9px;
+    color: #777777;
+    line-height: 1.4;
+}
+
+.meal-picker-add {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 8px 14px;
+    border: 1px solid #A6CE4A;
+    border-radius: 8px;
+    background: #A6CE4A;
+    color: #000000;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.meal-picker-add:hover {
+    background: #91B83B;
+    border-color: #91B83B;
+}
+
+.meal-picker-add.is-added,
+.meal-picker-add:disabled {
+    background: #EFEFEF;
+    border-color: #E0E0E0;
+    color: #888888;
+    cursor: default;
+}
+
+.meal-picker-selected {
+    border: 1px dashed #C9D99A;
+    border-radius: 12px;
+    padding: 14px;
+    background: #F7FBEE;
+}
+
+.meal-picker-selected-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: #505050;
+    margin-bottom: 10px;
+}
+
+.meal-picker-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: #A6CE4A;
+    color: #000000;
+    font-size: 9px;
+}
+
+.meal-picker-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meal-picker-meal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E3EAD5;
+}
+
+.meal-picker-meal-label {
+    flex: 1 1 160px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #000000;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.meal-picker-meal-note {
+    flex: 1 1 120px;
+    font-size: 9px;
+    color: #7A9A33;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.meal-picker-remove {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 1px solid #F0D2D2;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #A04040;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.meal-picker-remove:hover {
+    background: #FBEAEA;
+}
+
+.meal-picker-empty {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #6B6B6B;
+}
+
+@media (max-width: 600px) {
+    .meal-picker-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-picker-result {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .meal-picker-add {
+        width: 100%;
+    }
+}
